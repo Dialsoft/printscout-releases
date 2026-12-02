@@ -123,7 +123,7 @@ they are ready.
 
 ## Test pages and color problems
 
-**Home → Test Pages** opens a window with a printer list, four kinds of page, and a preview of the chosen page.
+**Home → Test Pages** opens a window with a printer list, five kinds of page, and a preview of the chosen page.
 
 | Page | What it shows | Use it when |
 |---|---|---|
@@ -131,6 +131,7 @@ they are ready.
 | **Color test pattern** | Each toner on its own; red, green and blue mixes; 10%–100% steps of every toner; neutral grays; smooth blends; color boxes inside black outlines; skin tones and other everyday colors | Colors look wrong, faded, tinted or misaligned |
 | **Color calibration check** | 24 reference color patches, the lightest (2%) and darkest (98%) steps of every toner, and a checklist of what each fault looks like | Before and after running the printer's own Color Calibration |
 | **Windows' own test page** | Windows' standard page | Print Scout's page will not print |
+| **Plain text, no driver** | A few lines of plain text sent straight to the printer, skipping the driver | A dot-matrix, forms, receipt or label printer will not print. If this prints and the others do not, the driver is the problem; if this does not print either, it is the connection or the printer. On a forms printer, load the sheet first |
 
 Notes printed on each page say what every part should look like. Measure the ruler: if it is not exactly 6 inches, something is
 shrinking or enlarging the page.
@@ -169,6 +170,52 @@ toner levels and whether each cartridge is genuine HP. Buttons in Color Help ope
 **Faded colors with genuine toner** usually come down to settings, not the cartridges. Check the Supplies Status Page, make sure
 EconoMode / toner saving is off, set the paper type to match the paper, and use a quality setting other than Draft. Then run
 Calibrate Now and print the Color Test Pattern again.
+
+---
+
+## USB printers, dot-matrix and forms printers
+
+For a printer on a USB cable, Print Scout asks **the printer itself** how it is, straight over the cable: is it online, does it have
+paper, is it in an error state? It also reads the printer's own model name and the printer languages it says it speaks. You see all of
+this in **Details**, together with every USB printer port on the PC (USB001, USB002...) and which ones have a printer plugged in.
+
+This matters most for dot-matrix and forms printers, such as the flatbed CDK / ADP / AMT Datasouth 7450 used for deal forms. They
+often look perfectly fine while telling Windows "no paper" or "not online", and Windows then fails every job at once with a bare
+"Error".
+
+### "The printer says it has no paper (no sheet or form loaded)"
+On a printer that takes one sheet or form at a time this is normal until someone loads one. But when **Enable bidirectional
+support** is on, Windows hears "no paper" and can fail the job at once. Two ways round it:
+
+1. Load the sheet **first**, wait until the printer has pulled it in and its screen no longer says PAPER OUT, then print.
+2. **Fix This** switches off bidirectional support for that printer. Windows then just sends the job and the printer waits for the
+   sheet. (The printer's ink or ribbon messages stop showing in Windows.) Undo it from History & Undo.
+
+### "The printer says it is NOT online"
+The printer was taken offline at the printer: its ONLINE or SELECT light is off. Pressing Tear Off, Load/Eject or Park, opening the
+menu or opening the cover does this on many forms printers. Press ONLINE so the light stays on.
+
+### "The printer says it is in an error state"
+It is online and has paper but reports an error: look at its screen for a jam, an open cover, a ribbon problem or an overheated head.
+
+### "Jobs fail on this USB printer: try switching off bidirectional support"
+Jobs are in error, and Windows is asking the printer for its status during every job. Many older, dot-matrix and label printers
+answer badly. **Fix This** switches bidirectional support off (undo from History & Undo).
+
+### "Set to USB001, but a printer is now plugged in as USB003"
+Windows makes a new USB port for every socket, hub and dock a printer has been plugged into. The printer is set to a port with
+nothing on it. **Fix This** switches it to the port it is really on (undo from History & Undo), then offers a test page. Or plug it
+back into the socket it used before.
+
+### "Device Manager reports a problem with this printer's USB connection"
+Usually a bad cable, a weak hub or dock, or a printer that needs switching off and on. Plug it straight into the PC.
+
+### "The printer's own model name does not match its driver"
+Fine if the maker or the dealership system told you to use that driver (many forms printers copy another printer's language).
+Otherwise install the right driver.
+
+If Print Scout cannot ask the printer (Details says so), the printer may simply not support it, the port was busy printing, or Windows
+would not let it open the port. Nothing is printed or changed by asking.
 
 ---
 

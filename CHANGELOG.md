@@ -1,5 +1,15 @@
 # Print Scout release notes
 
+## 1.3.0 (2026-12-02)
+- USB printers: Print Scout now asks the printer itself over the USB cable whether it is online, has paper and is in an error state. This finds the common case where a dot-matrix or forms printer looks fine but is telling Windows "no paper" or "not online", so Windows fails every job at once with a bare "Error".
+- Forms and flatbed printers (such as the CDK / ADP / AMT 7450): explains that "paper out" is normal until a sheet is loaded, and offers to switch off bidirectional support so Windows sends the job and the printer waits for the sheet (undo from History & Undo).
+- New check: jobs failing on a USB printer with bidirectional support on. Fix This switches it off.
+- Moved USB printers: when a printer is set to a USB port with nothing plugged in (USB001) and a printer is plugged in on another port (USB003), Fix This switches it over (undo from History & Undo).
+- Device Manager problems with the printer's USB connection (codes 10, 28, 43, 45 and others) are now shown in plain English.
+- The printer's own model and printer languages (its "device ID") are shown in Details, with a note when they do not match the driver.
+- Details lists every USB printer port on the PC, which ones have a printer plugged in, and which printers use each.
+- New plain-text test in Test Pages: sends a few lines straight to the printer without the driver, to tell a driver problem from a connection or printer problem.
+
 ## 1.2.1 (2026-11-20)
 - Color Help now gives the right Color Calibration steps for HP's newer Color LaserJet Pro models (3301-3303, 4301-4303 and 4201-4203: Menu, Tools, Troubleshooting, Color Calibration) and keeps the older Setup, System Setup, Print Quality steps for M-series models such as the M283 and M479.
 - For the newer HP models it also points to the Print Quality section of the printer's web page (Print Quality Diagnostic Report and automatic calibration settings).
