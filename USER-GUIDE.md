@@ -92,7 +92,7 @@ printers have been tested.
 ### Quick Fixes
 - **Fix This**: the main button. Explains the selected problem and offers its fix.
 - **Restart Spooler**: stops and starts the Print Spooler. The "switch it off and on again" of printing. Waiting jobs are kept.
-- **Clear Stuck Jobs**: for a job that will not print and will not delete. Stops the spooler, deletes every waiting job file, starts
+- **Empty All Queues**: for a job that will not print and will not delete. Stops the spooler, deletes every waiting job file, starts
   the spooler. **All waiting jobs on all printers on this PC are removed**, so people need to print again.
 - **Test Pages**: opens the Test Pages window. See "Test pages and color problems" below.
 
@@ -170,6 +170,40 @@ toner levels and whether each cartridge is genuine HP. Buttons in Color Help ope
 **Faded colors with genuine toner** usually come down to settings, not the cartridges. Check the Supplies Status Page, make sure
 EconoMode / toner saving is off, set the paper type to match the paper, and use a quality setting other than Draft. Then run
 Calibrate Now and print the Color Test Pattern again.
+
+---
+
+## Emptying print queues (with proof)
+
+**Empty All Queues** (Home tab) and **Cancel All Jobs** (for the selected printer) remove waiting jobs and then **prove** it. Windows
+often says "OK" to a cancel even when a job is stuck, so Print Scout never takes its word for it:
+
+1. It lists every waiting job straight from Windows and asks you to confirm.
+2. It cancels each job and watches for up to 10 seconds to see that it is really gone.
+3. If any refuse (stuck on "Deleting", a hung spooler, locked files, or job files left over in the spool folder), it does the
+   **deep clean**: stops the Print Spooler (forcing it if it is hung), ends stuck printer-driver helpers, deletes the job files
+   from every spool folder, and starts the Print Spooler again. Windows asks for administrator permission for this part.
+4. It lists the jobs again and shows a result window.
+
+The result window lists every job that was waiting, one per line:
+
+| Shown as | Meaning |
+|---|---|
+| **gone (canceled)** | Canceled normally and verified gone |
+| **gone (deep clean)** | Only went away after the deep clean |
+| **STILL THERE** | Still in the queue afterwards, with what Windows said. A printer shared from a print server keeps its jobs on the server: remove them there |
+| **new** | A job that arrived *after* clearing. If the same document keeps coming back, a program or service is re-sending it: stop it there |
+
+For the deep clean it also shows whether the spooler stopped (or had to be forced), every file deleted, any file that could not be
+deleted and which program has it open (such a file is deleted when the PC restarts), and whether anything was left afterwards.
+It says **VERIFIED EMPTY** only when Windows itself reports no jobs.
+
+Emptying one printer: the deep clean has to stop the spooler, which affects every printer. If other printers have waiting jobs,
+Print Scout asks whether to remove those too, or to delete only the stuck printer's job files.
+
+For scripts and RMM tools: `PrintScout.exe /emptyqueue C:\temp\result.txt *` empties every queue without a window
+(`*` = all printers, or give a printer's name in quotes; add `/deep` to always do the deep clean). It writes the same report to the
+file, and the exit code is 0 only when the queues are verified empty. It needs to run as administrator for the deep clean.
 
 ---
 
@@ -283,12 +317,12 @@ A tick box in Windows that holds every job. **Fix This** unticks it.
 The queue is paused. **Fix This** resumes it.
 
 ### "A job is stuck Deleting and blocking the queue" / "A job has an error and is blocking the queue"
-One bad job holds up everything behind it. For "Deleting", **Fix This** runs Clear Stuck Jobs (all waiting jobs on the PC are removed).
+One bad job holds up everything behind it. For "Deleting", **Fix This** runs Empty All Queues (all waiting jobs on the PC are removed).
 For "Error", fix the printer first, then **Fix This** cancels that printer's jobs.
 
 ### "The Print Spooler service is not running"
 No printer on this PC can print. **Fix This** starts it. If it stops again within seconds, a damaged job or a bad driver is crashing
-it: run Clear Stuck Jobs and look at the Windows Log view for the driver file it names.
+it: run Empty All Queues and look at the Windows Log view for the driver file it names.
 
 ### "The printer says: paper jam / out of paper / a door is open / out of toner"
 This came from the printer itself. Deal with it at the printer.
@@ -420,7 +454,7 @@ USB stick.
 - **Where things are kept:** settings and the change history are in the registry under `HKCU\Software\Dialsoft\PrintScout`. The log
   file is `%LOCALAPPDATA%\Dialsoft\PrintScout\PrintScout-log.txt`. Remembered MAC addresses and serial numbers are under
   `...\PrintScout\Known`. Deleting both removes every trace of Print Scout.
-- **What Clear Stuck Jobs does, exactly:** stops any service that depends on the spooler (such as Fax), stops the spooler, deletes the
+- **What Empty All Queues does, exactly:** stops any service that depends on the spooler (such as Fax), stops the spooler, deletes the
   files in the spool folder, starts the spooler, and starts the dependent services again.
 
 ---

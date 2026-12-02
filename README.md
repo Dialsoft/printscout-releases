@@ -16,6 +16,7 @@ One file. Nothing to install: double-click it. It keeps itself up to date.
 - Network printers: ping, print ports, and what the printer itself reports (paper jam, empty tray, open door, toner levels)
 - Every printer's IP address, MAC address, host name, model, driver language, date and version
 - Find Printers: every printer on the network, installed or not, and printers that moved to a new address
+- Empty print queues with proof: every job canceled, checked, deep clean if needed, and a job-by-job result ("VERIFIED EMPTY" only when Windows reports none)
 - USB printers: asks the printer itself over the cable whether it is online, has paper or is in error (dot-matrix and forms printers such as the CDK 7450), and spots printers set to the wrong USB port
 - Test Pages: Print Scout's own test page, a plain-text test that skips the driver, a color test pattern and a color calibration check page, plus Color Help for faded, missing or tinted colors
 - Windows' own print logs, including the detailed log that records every job
@@ -26,16 +27,13 @@ Restart Spooler, Clear Stuck Jobs, printers falsely shown Offline, Use Printer O
 
 Read the [User Guide](USER-GUIDE.md). 
 
-## What's new in 1.3.0
+## What's new in 1.4.0
 
-- USB printers: Print Scout now asks the printer itself over the USB cable whether it is online, has paper and is in an error state. This finds the common case where a dot-matrix or forms printer looks fine but is telling Windows "no paper" or "not online", so Windows fails every job at once with a bare "Error".
-- Forms and flatbed printers (such as the CDK / ADP / AMT 7450): explains that "paper out" is normal until a sheet is loaded, and offers to switch off bidirectional support so Windows sends the job and the printer waits for the sheet (undo from History & Undo).
-- New check: jobs failing on a USB printer with bidirectional support on. Fix This switches it off.
-- Moved USB printers: when a printer is set to a USB port with nothing plugged in (USB001) and a printer is plugged in on another port (USB003), Fix This switches it over (undo from History & Undo).
-- Device Manager problems with the printer's USB connection (codes 10, 28, 43, 45 and others) are now shown in plain English.
-- The printer's own model and printer languages (its "device ID") are shown in Details, with a note when they do not match the driver.
-- Details lists every USB printer port on the PC, which ones have a printer plugged in, and which printers use each.
-- New plain-text test in Test Pages: sends a few lines straight to the printer without the driver, to tell a driver problem from a connection or printer problem.
+- Empty Queues, with proof. "Clear Stuck Jobs" is now **Empty All Queues**, and **Cancel All Jobs** works the same way for one printer. Neither trusts Windows' "OK" any more: Print Scout lists every job, cancels each one, watches to see that it is really gone, and only then reports.
+- If jobs refuse to go, the deep clean stops the Print Spooler (forcing it if it is hung), ends stuck printer-driver helpers, deletes the job files from every spool folder (naming any program that has a file locked), starts the spooler again and checks the folders afterwards.
+- A result window lists every job, one by one: gone (canceled), gone (deep clean), or STILL THERE with the reason, plus any NEW job that arrived after clearing (something re-sending it). It says "VERIFIED EMPTY" only when Windows itself reports no jobs.
+- Emptying one printer no longer removes other printers' jobs without asking: if the deep clean is needed and other printers have waiting jobs, you choose.
+- New command line: `PrintScout.exe /emptyqueue <report.txt> [printer | *] [/deep]` empties queues without a window (for scripts and RMM); exit code 0 means verified empty.
 
 Full history: [CHANGELOG.md](CHANGELOG.md)
 

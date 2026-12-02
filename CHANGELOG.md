@@ -1,5 +1,12 @@
 # Print Scout release notes
 
+## 1.4.0 (2026-12-02)
+- Empty Queues, with proof. "Clear Stuck Jobs" is now **Empty All Queues**, and **Cancel All Jobs** works the same way for one printer. Neither trusts Windows' "OK" any more: Print Scout lists every job, cancels each one, watches to see that it is really gone, and only then reports.
+- If jobs refuse to go, the deep clean stops the Print Spooler (forcing it if it is hung), ends stuck printer-driver helpers, deletes the job files from every spool folder (naming any program that has a file locked), starts the spooler again and checks the folders afterwards.
+- A result window lists every job, one by one: gone (canceled), gone (deep clean), or STILL THERE with the reason, plus any NEW job that arrived after clearing (something re-sending it). It says "VERIFIED EMPTY" only when Windows itself reports no jobs.
+- Emptying one printer no longer removes other printers' jobs without asking: if the deep clean is needed and other printers have waiting jobs, you choose.
+- New command line: `PrintScout.exe /emptyqueue <report.txt> [printer | *] [/deep]` empties queues without a window (for scripts and RMM); exit code 0 means verified empty.
+
 ## 1.3.0 (2026-12-02)
 - USB printers: Print Scout now asks the printer itself over the USB cable whether it is online, has paper and is in an error state. This finds the common case where a dot-matrix or forms printer looks fine but is telling Windows "no paper" or "not online", so Windows fails every job at once with a bare "Error".
 - Forms and flatbed printers (such as the CDK / ADP / AMT 7450): explains that "paper out" is normal until a sheet is loaded, and offers to switch off bidirectional support so Windows sends the job and the printer waits for the sheet (undo from History & Undo).
