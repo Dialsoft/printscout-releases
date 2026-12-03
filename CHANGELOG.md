@@ -1,5 +1,10 @@
 # Print Scout release notes
 
+## 1.4.1 (2026-12-03)
+- New PORT column in the printer list: the exact port each printer prints to (USB001, USB002, IP_10.0.0.5...). For USB it also says whether a printer is plugged in on that port right now and which model, so with several USB printers you can see which is which.
+- New **Ports** view (Show in the Bottom List): every USB and network port, what is on the other end (the model the USB printer itself reports, or the network address), what the printer says right now (online, paper, error), and which printers on this PC print to it. Red = a printer prints to a port with nothing plugged in; amber = a printer is plugged in on a port nobody prints to (it probably moved there). Double-click a row for that printer's Details.
+- The saved report has a PORTS section, and each printer's Details shows its port with what is plugged in on it.
+
 ## 1.4.0 (2026-12-02)
 - Empty Queues, with proof. "Clear Stuck Jobs" is now **Empty All Queues**, and **Cancel All Jobs** works the same way for one printer. Neither trusts Windows' "OK" any more: Print Scout lists every job, cancels each one, watches to see that it is really gone, and only then reports.
 - If jobs refuse to go, the deep clean stops the Print Spooler (forcing it if it is hung), ends stuck printer-driver helpers, deletes the job files from every spool folder (naming any program that has a file locked), starts the spooler again and checks the folders afterwards.

@@ -209,6 +209,25 @@ file, and the exit code is 0 only when the queues are verified empty. It needs t
 
 ## USB printers, dot-matrix and forms printers
 
+### Which port is each printer using?
+The printer list has a **Port** column: the exact port each printer prints to. For a USB printer it adds whether a printer is
+plugged in on that port right now, and the model that printer reports, for example `USB002  (plugged in: ACCEL-7450)` or
+`USB001  (NOTHING plugged in)`.
+
+For the whole picture, click **Ports** under *Show in the Bottom List*. It lists every USB and network port on the PC:
+
+| Column | What it shows |
+|---|---|
+| Port | USB001, USB002, IP_10.0.0.5, WSD-... |
+| Type | USB, USB (multi-function), Network (TCP/IP), Network (WSD) |
+| What is on it | The model the USB printer itself reports, or the network address |
+| Right now | USB: plugged in or not, and what the printer says (online, paper, error) |
+| Printers on this PC that print to it | Which installed printer uses that port |
+
+Red row: a printer prints to this port but nothing is plugged in there. Amber row: a printer is plugged in on this port but no
+printer on this PC prints to it (it was probably moved to this socket), or it reports a problem. Double-click a row for the Details
+of the printer that uses it.
+
 For a printer on a USB cable, Print Scout asks **the printer itself** how it is, straight over the cable: is it online, does it have
 paper, is it in an error state? It also reads the printer's own model name and the printer languages it says it speaks. You see all of
 this in **Details**, together with every USB printer port on the PC (USB001, USB002...) and which ones have a printer plugged in.
