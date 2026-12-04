@@ -1,5 +1,13 @@
 # Print Scout release notes
 
+## 1.4.2 (2026-12-04)
+- Check Now shows its progress: a progress bar in the status bar and what it is doing at each step (reading printers, asking USB printers, testing network printer 2 of 3...). The automatic re-check every 10 seconds stays quiet.
+- New **Windows** group on the Home tab: **Devices & Printers** opens the classic Control Panel window, **Printers & Scanners** opens the new Settings page.
+- "Use Printer Offline" is now explained fully: what the switch is and where it lives, how it gets switched on (often by Windows itself when it loses the printer), and, when Print Scout can tell, why it happened on this printer (for example: nothing is plugged in on its USB port).
+- Hover over a finding to read its whole explanation; hover over a printer to see everything found for it.
+- When the window is too narrow for every button, the ones that do not fit go into a **More** button instead of disappearing. (The Save Report, Copy Summary and History & Undo buttons were cut off on the Home tab before; they are back.)
+- Print Scout now fits small screens: it opens no bigger than the screen and can be made much narrower than before.
+
 ## 1.4.1 (2026-12-03)
 - New PORT column in the printer list: the exact port each printer prints to (USB001, USB002, IP_10.0.0.5...). For USB it also says whether a printer is plugged in on that port right now and which model, so with several USB printers you can see which is which.
 - New **Ports** view (Show in the Bottom List): every USB and network port, what is on the other end (the model the USB printer itself reports, or the network address), what the printer says right now (online, paper, error), and which printers on this PC print to it. Red = a printer prints to a port with nothing plugged in; amber = a printer is plugged in on a port nobody prints to (it probably moved there). Double-click a row for that printer's Details.

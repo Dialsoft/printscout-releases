@@ -64,9 +64,10 @@ Double-click a printer for **Details**. Right-click it for a menu.
 
 ### The bottom list
 Starts as **Problems**: everything Print Scout found, most serious first, with the one-click fix named in the last column.
-Double-click a row to read the full explanation and be offered the fix.
+Double-click a row to read the full explanation and be offered the fix. Or just hover the mouse over a row: the whole explanation
+pops up. (Hovering over a printer in the top list shows everything found for that printer.)
 
-The four buttons under **Show in the Bottom List** change what it shows:
+The buttons under **Show in the Bottom List** change what it shows:
 
 - **Problems**: the findings.
 - **Print Queue**: every waiting job on every printer, who sent it, its status and how long it has waited.
@@ -74,9 +75,14 @@ The four buttons under **Show in the Bottom List** change what it shows:
 - **Drivers**: every printer driver installed, its maker, language, date, version, and how many printers use it.
 - **Network Printers**: every printer Find Printers found on the network, installed or not, with its IP address, MAC address, host name,
   model, serial number and which printer on this PC uses it.
+- **Ports**: every USB and network port, what is plugged in on each, and which printer uses it. See "Which port is each printer using?".
 
 ### The status bar
-When the last check ran, whether the Print Spooler is running, how many printers and waiting jobs there are, and how many network
+While a check you started is running (Check Now, Network Test, or after a fix), the status bar shows a progress bar and what Print
+Scout is doing at that moment, for example "Asking USB printers how they are" or "Testing network printer 2 of 3". A printer that is
+switched off can take a few seconds to give up on. The automatic re-check every 10 seconds runs quietly without a progress bar.
+
+When the check is done it shows when the last check ran, whether the Print Spooler is running, how many printers and waiting jobs there are, and how many network
 printers have been tested.
 
 ---
@@ -92,9 +98,16 @@ printers have been tested.
 ### Quick Fixes
 - **Fix This**: the main button. Explains the selected problem and offers its fix.
 - **Restart Spooler**: stops and starts the Print Spooler. The "switch it off and on again" of printing. Waiting jobs are kept.
-- **Empty All Queues**: for a job that will not print and will not delete. Stops the spooler, deletes every waiting job file, starts
-  the spooler. **All waiting jobs on all printers on this PC are removed**, so people need to print again.
+- **Empty All Queues**: for a job that will not print and will not delete. Removes every waiting job on every printer and then proves it,
+  job by job. See "Emptying print queues (with proof)" below. People need to print those documents again.
 - **Test Pages**: opens the Test Pages window. See "Test pages and color problems" below.
+
+### Windows
+- **Devices & Printers**: opens the classic Control Panel window with a picture for each printer. Right-click a printer there for See
+  what's printing, Printer properties (ports, sharing, advanced) and Printing preferences.
+- **Printers & Scanners**: opens the newer page in Windows Settings, for adding and removing printers and choosing the default printer.
+
+If the window is too narrow to show every button, the ones that do not fit are in a **More** button at the right; click it for a menu.
 
 ### Records
 - **Save Report**: everything, in a text file, for a ticket or a second opinion.
@@ -329,8 +342,14 @@ its address with the one Print Scout shows. If they differ, either set the print
 The classic false Offline. The printer's port has **SNMP Status Enabled** ticked, the printer does not answer SNMP, and Windows
 concludes it is offline. **Fix This** switches that off and restarts the spooler. It can be put back from History & Undo.
 
-### "Use Printer Offline is switched on"
-A tick box in Windows that holds every job. **Fix This** unticks it.
+### "Windows is holding every job: Use Printer Offline is ticked"
+"Use Printer Offline" is an on/off switch for each printer in Windows (in the printer's queue window: **Printer** menu **→ Use Printer
+Offline**). While it is ticked, Windows accepts every job but keeps it in the queue and never sends it, however healthy the printer is.
+Someone may have ticked it, but more often Windows ticks it by itself when it loses touch with the printer: a USB cable unplugged, the
+printer switched off, or a network printer that stopped answering. Windows does not always untick it when the printer comes back.
+
+When Print Scout can tell why, it says so: for example "nothing is plugged in on this printer's USB port". Fix the connection first,
+then **Fix This** unticks the switch and the waiting jobs print. If Windows keeps ticking it again, the connection keeps dropping.
 
 ### "The printer is paused"
 The queue is paused. **Fix This** resumes it.
