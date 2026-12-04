@@ -1,5 +1,9 @@
 # Print Scout release notes
 
+## 1.4.5 (2026-12-04)
+- A round progress wheel in the middle of the window while a check runs: how far it has got (in percent) and what it is doing right now. It shows when Print Scout starts and whenever you start a check (Check Now, Network Test, after a fix); the automatic 10-second re-check stays quiet.
+- When Print Scout starts, the printer list fills in as the check goes: printers appear first, then their ports, then the IP and MAC address of each network printer as it is tested. The findings appear when the check is done. The banner shows the percentage too.
+
 ## 1.4.4 (2026-12-04)
 - Printers on HP's own port (HP Standard TCP/IP Port, HPTCPMON.DLL) now get their IP address. Windows reports that port software by its file name, so Print Scout was looking in the wrong place; it now finds the real name and, if needed, looks for the port under every kind of port software.
 - When the maker's port settings hold only the printer's MAC address (HP's "HWAddress"), Print Scout finds the IP address from it.

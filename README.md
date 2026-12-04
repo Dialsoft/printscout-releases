@@ -27,11 +27,10 @@ Restart Spooler, Clear Stuck Jobs, printers falsely shown Offline, Use Printer O
 
 Read the [User Guide](USER-GUIDE.md). 
 
-## What's new in 1.4.4
+## What's new in 1.4.5
 
-- Printers on HP's own port (HP Standard TCP/IP Port, HPTCPMON.DLL) now get their IP address. Windows reports that port software by its file name, so Print Scout was looking in the wrong place; it now finds the real name and, if needed, looks for the port under every kind of port software.
-- When the maker's port settings hold only the printer's MAC address (HP's "HWAddress"), Print Scout finds the IP address from it.
-- The port software is shown by its proper name ("HP Standard TCP/IP Port" instead of "HPTCPMON.DLL").
+- A round progress wheel in the middle of the window while a check runs: how far it has got (in percent) and what it is doing right now. It shows when Print Scout starts and whenever you start a check (Check Now, Network Test, after a fix); the automatic 10-second re-check stays quiet.
+- When Print Scout starts, the printer list fills in as the check goes: printers appear first, then their ports, then the IP and MAC address of each network printer as it is tested. The findings appear when the check is done. The banner shows the percentage too.
 
 Full history: [CHANGELOG.md](CHANGELOG.md)
 

@@ -77,9 +77,14 @@ The buttons under **Show in the Bottom List** change what it shows:
   model, serial number and which printer on this PC uses it.
 - **Ports**: every USB and network port, what is plugged in on each, and which printer uses it. See "Which port is each printer using?".
 
+### While a check runs
+When Print Scout starts, and whenever you start a check (Check Now, Network Test, or after a fix), a **progress wheel** appears in the
+middle of the window with how far the check has got and what it is doing right now. When Print Scout first starts, the printer list
+fills in as it goes: the printers appear first (Health says "Checking..."), then their ports, then each network printer's IP and MAC
+address as it is tested. What Print Scout found appears when the check is done. Clicks go straight through the wheel to the lists.
+
 ### The status bar
-While a check you started is running (Check Now, Network Test, or after a fix), the status bar shows a progress bar and what Print
-Scout is doing at that moment, for example "Asking USB printers how they are" or "Testing network printer 2 of 3". A printer that is
+While a check you started is running, the status bar also shows a progress bar and what Print Scout is doing at that moment, for example "Asking USB printers how they are" or "Testing network printer 2 of 3". A printer that is
 switched off can take a few seconds to give up on. The automatic re-check every 10 seconds runs quietly without a progress bar.
 
 When the check is done it shows when the last check ran, whether the Print Spooler is running, how many printers and waiting jobs there are, and how many network
