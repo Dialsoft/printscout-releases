@@ -285,6 +285,24 @@ would not let it open the port. Nothing is printed or changed by asking.
 
 ---
 
+## Printers on a maker's own network port
+
+Most network printers use Windows' **Standard TCP/IP** port, which keeps the printer's address where Print Scout reads it directly.
+Some makers install their own port software instead (Epson's *EpsonNet Print Port*, HP's *HP Standard TCP/IP Port*, and others from
+Brother, Canon, Kyocera...). Print Scout shows these as **Network (*name of the port software*)** and finds their IP address in one of
+these ways:
+
+1. from the maker's own port settings in the registry;
+2. from the port name, when the port is named after the address;
+3. from the MAC address in the port name. Epson names its ports `EP` plus the last six characters of the printer's MAC address
+   (`EP863CBC`), Brother uses the whole MAC (`BRW30C9AB186BD4`). Print Scout looks that up among the devices this PC has recently
+   talked to, or among the printers **Find Printers** found, and remembers it.
+
+Details says where the address came from. If none of these works, the finding **"Print Scout cannot see this printer's IP address yet"**
+explains why and, when the port name holds part of the MAC address, **Fix This** runs Find Printers to match it.
+
+---
+
 ## Finding printers on the network
 
 **Find Printers** (Home tab) knocks on the print ports (9100, 515 and 631) of every address on this PC's network, plus the networks the

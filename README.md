@@ -27,14 +27,14 @@ Restart Spooler, Clear Stuck Jobs, printers falsely shown Offline, Use Printer O
 
 Read the [User Guide](USER-GUIDE.md). 
 
-## What's new in 1.4.2
+## What's new in 1.4.3
 
-- Check Now shows its progress: a progress bar in the status bar and what it is doing at each step (reading printers, asking USB printers, testing network printer 2 of 3...). The automatic re-check every 10 seconds stays quiet.
-- New **Windows** group on the Home tab: **Devices & Printers** opens the classic Control Panel window, **Printers & Scanners** opens the new Settings page.
-- "Use Printer Offline" is now explained fully: what the switch is and where it lives, how it gets switched on (often by Windows itself when it loses the printer), and, when Print Scout can tell, why it happened on this printer (for example: nothing is plugged in on its USB port).
-- Hover over a finding to read its whole explanation; hover over a printer to see everything found for it.
-- When the window is too narrow for every button, the ones that do not fit go into a **More** button instead of disappearing. (The Save Report, Copy Summary and History & Undo buttons were cut off on the Home tab before; they are back.)
-- Print Scout now fits small screens: it opens no bigger than the screen and can be made much narrower than before.
+- IP addresses for printers on a maker's own network port (EpsonNet Print Port, HP Standard TCP/IP Port, Brother, Canon and others) instead of Windows' Standard TCP/IP port. Before, these showed as "Other" with no IP address. Print Scout now finds the address:
+  - in the maker's port settings in the registry, or
+  - from the port name itself (an IP address), or
+  - from the MAC address in the port name (Epson "EP863CBC", Brother "BRW30C9AB186BD4"), matched against the addresses this PC has recently talked to, or against Find Printers (and remembered).
+- These printers now show as "Network (<port software>)" and get the network test, MAC address and host name like any network printer.
+- When the address really cannot be seen, Print Scout says so and, if the port name holds part of the MAC address, offers Find Printers to match it.
 
 Full history: [CHANGELOG.md](CHANGELOG.md)
 

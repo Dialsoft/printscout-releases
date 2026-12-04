@@ -1,8 +1,8 @@
 {
-  "version": "1.4.2",
+  "version": "1.4.3",
   "published": "2026-12-04",
-  "notes": "\u2022 Check Now shows its progress: a progress bar in the status bar and what it is doing at each step (reading printers, asking USB printers, testing network printer 2 of 3...). The automatic re-check every 10 seconds stays quiet.\n\u2022 New Windows group on the Home tab: Devices & Printers opens the classic Control Panel window, Printers & Scanners opens the new Settings page.\n\u2022 \"Use Printer Offline\" is now explained fully: what the switch is and where it lives, how it gets switched on (often by Windows itself when it loses the printer), and, when Print Scout can tell, why it happened on this printer (for example: nothing is plugged in on its USB port).\n\u2022 Hover over a finding to read its whole explanation; hover over a printer to see everything found for it.\n\u2022 When the window is too narrow for every button, the ones that do not fit go into a More button instead of disappearing. (The Save Report, Copy Summary and History & Undo buttons were cut off on the Home tab before; they are back.)\n\u2022 Print Scout now fits small screens: it opens no bigger than the screen and can be made much narrower than before.",
+  "notes": "\u2022 IP addresses for printers on a maker's own network port (EpsonNet Print Port, HP Standard TCP/IP Port, Brother, Canon and others) instead of Windows' Standard TCP/IP port. Before, these showed as \"Other\" with no IP address. Print Scout now finds the address:\n\u2022 in the maker's port settings in the registry, or\n\u2022 from the port name itself (an IP address), or\n\u2022 from the MAC address in the port name (Epson \"EP863CBC\", Brother \"BRW30C9AB186BD4\"), matched against the addresses this PC has recently talked to, or against Find Printers (and remembered).\n\u2022 These printers now show as \"Network (<port software>)\" and get the network test, MAC address and host name like any network printer.\n\u2022 When the address really cannot be seen, Print Scout says so and, if the port name holds part of the MAC address, offers Find Printers to match it.",
   "exe": "https://raw.githubusercontent.com/Dialsoft/printscout-releases/main/PrintScout.exe",
-  "sha256": "8a00499a3574f42ff1439b837537a48dea5bab6921c0b5e567c391f87915d43d",
-  "size": 589824
+  "sha256": "4e9a17c33171a53c02589807208ef1c2c8fb7ffc3925e28f751189ed95bd290f",
+  "size": 599552
 }
