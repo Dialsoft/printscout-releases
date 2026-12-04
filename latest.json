@@ -1,8 +1,8 @@
 {
-  "version": "1.4.3",
+  "version": "1.4.4",
   "published": "2026-12-04",
-  "notes": "\u2022 IP addresses for printers on a maker's own network port (EpsonNet Print Port, HP Standard TCP/IP Port, Brother, Canon and others) instead of Windows' Standard TCP/IP port. Before, these showed as \"Other\" with no IP address. Print Scout now finds the address:\n\u2022 in the maker's port settings in the registry, or\n\u2022 from the port name itself (an IP address), or\n\u2022 from the MAC address in the port name (Epson \"EP863CBC\", Brother \"BRW30C9AB186BD4\"), matched against the addresses this PC has recently talked to, or against Find Printers (and remembered).\n\u2022 These printers now show as \"Network (<port software>)\" and get the network test, MAC address and host name like any network printer.\n\u2022 When the address really cannot be seen, Print Scout says so and, if the port name holds part of the MAC address, offers Find Printers to match it.",
+  "notes": "\u2022 Printers on HP's own port (HP Standard TCP/IP Port, HPTCPMON.DLL) now get their IP address. Windows reports that port software by its file name, so Print Scout was looking in the wrong place; it now finds the real name and, if needed, looks for the port under every kind of port software.\n\u2022 When the maker's port settings hold only the printer's MAC address (HP's \"HWAddress\"), Print Scout finds the IP address from it.\n\u2022 The port software is shown by its proper name (\"HP Standard TCP/IP Port\" instead of \"HPTCPMON.DLL\").",
   "exe": "https://raw.githubusercontent.com/Dialsoft/printscout-releases/main/PrintScout.exe",
-  "sha256": "4e9a17c33171a53c02589807208ef1c2c8fb7ffc3925e28f751189ed95bd290f",
-  "size": 599552
+  "sha256": "889db2a9f71c591b1cbbe1680917b5f25cc8ff7c28de3264e42177bd7a9a0043",
+  "size": 600576
 }

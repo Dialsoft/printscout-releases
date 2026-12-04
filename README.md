@@ -27,14 +27,11 @@ Restart Spooler, Clear Stuck Jobs, printers falsely shown Offline, Use Printer O
 
 Read the [User Guide](USER-GUIDE.md). 
 
-## What's new in 1.4.3
+## What's new in 1.4.4
 
-- IP addresses for printers on a maker's own network port (EpsonNet Print Port, HP Standard TCP/IP Port, Brother, Canon and others) instead of Windows' Standard TCP/IP port. Before, these showed as "Other" with no IP address. Print Scout now finds the address:
-  - in the maker's port settings in the registry, or
-  - from the port name itself (an IP address), or
-  - from the MAC address in the port name (Epson "EP863CBC", Brother "BRW30C9AB186BD4"), matched against the addresses this PC has recently talked to, or against Find Printers (and remembered).
-- These printers now show as "Network (<port software>)" and get the network test, MAC address and host name like any network printer.
-- When the address really cannot be seen, Print Scout says so and, if the port name holds part of the MAC address, offers Find Printers to match it.
+- Printers on HP's own port (HP Standard TCP/IP Port, HPTCPMON.DLL) now get their IP address. Windows reports that port software by its file name, so Print Scout was looking in the wrong place; it now finds the real name and, if needed, looks for the port under every kind of port software.
+- When the maker's port settings hold only the printer's MAC address (HP's "HWAddress"), Print Scout finds the IP address from it.
+- The port software is shown by its proper name ("HP Standard TCP/IP Port" instead of "HPTCPMON.DLL").
 
 Full history: [CHANGELOG.md](CHANGELOG.md)
 

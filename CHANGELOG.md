@@ -1,5 +1,10 @@
 # Print Scout release notes
 
+## 1.4.4 (2026-12-04)
+- Printers on HP's own port (HP Standard TCP/IP Port, HPTCPMON.DLL) now get their IP address. Windows reports that port software by its file name, so Print Scout was looking in the wrong place; it now finds the real name and, if needed, looks for the port under every kind of port software.
+- When the maker's port settings hold only the printer's MAC address (HP's "HWAddress"), Print Scout finds the IP address from it.
+- The port software is shown by its proper name ("HP Standard TCP/IP Port" instead of "HPTCPMON.DLL").
+
 ## 1.4.3 (2026-12-04)
 - IP addresses for printers on a maker's own network port (EpsonNet Print Port, HP Standard TCP/IP Port, Brother, Canon and others) instead of Windows' Standard TCP/IP port. Before, these showed as "Other" with no IP address. Print Scout now finds the address:
   - in the maker's port settings in the registry, or
