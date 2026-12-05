@@ -1,5 +1,16 @@
 # Print Scout release notes
 
+## 1.5.0 (2026-12-05)
+- **Port tools** (Tools tab → Ports, or right-click a port in the Ports view):
+  - **Identify Port** prints a page straight to a USB port or a network printer, with no driver and no print queue, saying in big letters which port it came from. You can see which printer is really on USB001, USB002...
+  - **Port Info** shows everything known about a port: whether a printer is plugged in on it right now, Device Manager's instance path and hardware ID for the USB device behind it, the model and the printer languages (emulations) the printer reports, and which printers use it.
+  - **Use This Port** makes a printer print to the picked port (undo from History & Undo).
+  - **Delete Port** deletes a port no printer uses: a dead USB port (Windows forgets the unplugged device behind it), a network port or a local port.
+  - **Clean Up USB Ports** deletes every old USB port with nothing plugged in that no printer uses, in one go.
+- "Generic / Text Only" is no longer called a problem on dot-matrix, forms, receipt and label printers (such as the CDK 7450), where it is often the right driver. Instead Print Scout explains the usual causes of gibberish on those printers.
+- New check for USB printers: the driver's printer language does not match the languages the printer says it understands (a common cause of gibberish).
+- Hide a finding: right-click it → "Hide this for this printer" when something is meant to be that way. Right-click → "Show hidden findings again" brings them back.
+
 ## 1.4.5 (2026-12-04)
 - A round progress wheel in the middle of the window while a check runs: how far it has got (in percent) and what it is doing right now. It shows when Print Scout starts and whenever you start a check (Check Now, Network Test, after a fix); the automatic 10-second re-check stays quiet.
 - When Print Scout starts, the printer list fills in as the check goes: printers appear first, then their ports, then the IP and MAC address of each network printer as it is tested. The findings appear when the check is done. The banner shows the percentage too.

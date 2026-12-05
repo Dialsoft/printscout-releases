@@ -254,6 +254,33 @@ This matters most for dot-matrix and forms printers, such as the flatbed CDK / A
 often look perfectly fine while telling Windows "no paper" or "not online", and Windows then fails every job at once with a bare
 "Error".
 
+### Port tools: which printer is really on which port
+On the **Tools** tab, the **Ports** group (and the right-click menu in the **Ports** view) works on the port picked in the Ports list:
+
+| Button | What it does |
+|---|---|
+| **Identify Port** | Prints a page straight to that port, with no driver and no print queue, saying in big letters which port it is. The printer that prints it is the one on that port. Works for USB ports and network printers. Load a sheet first on a forms printer |
+| **Port Info** | Everything known about the port: plugged in or not, Device Manager's instance path and hardware ID, the model and printer languages (emulations) the printer reports, which printers use it. Double-clicking a port does the same |
+| **Use This Port** | Makes a printer print to that port (undo from History & Undo) |
+| **Delete Port** | Deletes the port if no printer uses it. For a dead USB port, Windows forgets the unplugged device behind it and the Print Spooler restarts for a few seconds |
+| **Clean Up USB Ports** | Deletes every old USB port with nothing plugged in that no printer uses, after showing you the list |
+
+A port a printer uses cannot be deleted; point the printer at another port first. A USB port with a printer plugged in is not deleted,
+because Windows would simply make it again.
+
+### A forms or dot-matrix printer prints gibberish
+"Generic / Text Only" is often the right driver for these printers (dealership systems such as CDK and Reynolds send the printer's
+own codes), so Print Scout only notes it. When the output is gibberish, check in this order:
+
+1. **Is the job going to the right printer?** Use **Identify Port** on the port the printer uses. If the page comes out somewhere
+   else, or not at all, point the printer at the port the right printer is really on (**Use This Port**).
+2. **Does the printer's emulation match?** **Port Info** lists the emulations the printer says it supports (for example
+   EPSON, IBM, OKI). Set the printer's own Emulation menu to what the dealership system's setup asks for. If the driver is a
+   specific one (Epson, IBM, Oki, PCL), Print Scout warns when the printer does not list that language.
+3. **Is Windows in the way?** Switch off bidirectional support for the printer.
+
+If something Print Scout reports is meant to be that way, right-click it and choose **Hide this for this printer**.
+
 ### "The printer says it has no paper (no sheet or form loaded)"
 On a printer that takes one sheet or form at a time this is normal until someone loads one. But when **Enable bidirectional
 support** is on, Windows hears "no paper" and can fail the job at once. Two ways round it:
