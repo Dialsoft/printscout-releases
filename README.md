@@ -27,17 +27,10 @@ Restart Spooler, Clear Stuck Jobs, printers falsely shown Offline, Use Printer O
 
 Read the [User Guide](USER-GUIDE.md). 
 
-## What's new in 1.5.0
+## What's new in 1.5.1
 
-- **Port tools** (Tools tab → Ports, or right-click a port in the Ports view):
-  - **Identify Port** prints a page straight to a USB port or a network printer, with no driver and no print queue, saying in big letters which port it came from. You can see which printer is really on USB001, USB002...
-  - **Port Info** shows everything known about a port: whether a printer is plugged in on it right now, Device Manager's instance path and hardware ID for the USB device behind it, the model and the printer languages (emulations) the printer reports, and which printers use it.
-  - **Use This Port** makes a printer print to the picked port (undo from History & Undo).
-  - **Delete Port** deletes a port no printer uses: a dead USB port (Windows forgets the unplugged device behind it), a network port or a local port.
-  - **Clean Up USB Ports** deletes every old USB port with nothing plugged in that no printer uses, in one go.
-- "Generic / Text Only" is no longer called a problem on dot-matrix, forms, receipt and label printers (such as the CDK 7450), where it is often the right driver. Instead Print Scout explains the usual causes of gibberish on those printers.
-- New check for USB printers: the driver's printer language does not match the languages the printer says it understands (a common cause of gibberish).
-- Hide a finding: right-click it → "Hide this for this printer" when something is meant to be that way. Right-click → "Show hidden findings again" brings them back.
+- Fixed: Print Scout could close by itself, with no message, while using the port tools (and some other commands). The automatic re-check every 10 seconds replaced the list of printers and ports while a question or menu was open, and the command then used the old list. Now a check that finishes while you are in the middle of something waits until you are done.
+- If Print Scout ever does crash, it now says so instead of vanishing, and saves the details to PrintScout-crash.txt (next to the log file) so the cause can be found.
 
 Full history: [CHANGELOG.md](CHANGELOG.md)
 

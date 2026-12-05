@@ -1,5 +1,9 @@
 # Print Scout release notes
 
+## 1.5.1 (2026-12-05)
+- Fixed: Print Scout could close by itself, with no message, while using the port tools (and some other commands). The automatic re-check every 10 seconds replaced the list of printers and ports while a question or menu was open, and the command then used the old list. Now a check that finishes while you are in the middle of something waits until you are done.
+- If Print Scout ever does crash, it now says so instead of vanishing, and saves the details to PrintScout-crash.txt (next to the log file) so the cause can be found.
+
 ## 1.5.0 (2026-12-05)
 - **Port tools** (Tools tab → Ports, or right-click a port in the Ports view):
   - **Identify Port** prints a page straight to a USB port or a network printer, with no driver and no print queue, saying in big letters which port it came from. You can see which printer is really on USB001, USB002...
