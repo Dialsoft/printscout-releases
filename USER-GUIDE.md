@@ -322,10 +322,21 @@ would not let it open the port. Nothing is printed or changed by asking.
 WSD ("Web Services for Devices") is the way Windows adds network printers it finds by itself. It works, but printers on WSD ports
 tend to drop **Offline** at random, so Print Scout flags it as a heads-up.
 
-A WSD port has no address of its own, but the WSD device Windows found does. Print Scout reads it (from the device's
-*LocationInformation* in the registry) and shows it in the **IP address** column and in Details ("from the WSD device Windows found").
+A WSD port has no address of its own, so Print Scout looks for it in three places, in this order:
 
-When the address is known, the WSD finding offers **Fix This: Switch to a Standard TCP/IP port**. Print Scout makes a Standard
+1. **Windows' device list** (the one Device Manager uses). The printer's queue and the WSD device Windows found sit in the same
+   "device box"; the WSD device there holds the printer's IP address.
+2. **The registry**, where older Windows versions kept the WSD device's web address.
+3. **The network itself.** Print Scout sends the same "any WSD devices out there?" search Windows uses. Each WSD printer answers
+   with its ID and address; the answer is matched to the printer by that ID, or by asking each device its model name
+   (for example "MB2236i" fits "Lexmark MB2236i"). If two printers of the same model answer, Print Scout says so rather than guess.
+
+The address shows in the **IP address** column. **Details** has a section *How Print Scout looked for this WSD printer's address*
+listing what each of the three places said, so if it still finds nothing you can see why.
+
+The WSD finding always offers **Fix This: Switch to a Standard TCP/IP port**. If Print Scout found the address it uses it; if not, it
+asks you to type it (look on the printer's screen, or print its network configuration page). Either way it first checks that
+something answers on the printing port (9100) at that address, and warns you if nothing does. Print Scout then makes a Standard
 TCP/IP port named `IP_<address>` (raw printing on port 9100, status by SNMP) and points the printer at it. The driver, the
 printer's settings and its name stay the same, and the old WSD port is kept so **History & Undo** can switch it back.
 
@@ -458,8 +469,8 @@ Many printers belong to the person, not the PC. If Print Scout is started from S
 different user", it cannot see that person's printers. Start it on their own desktop, as them.
 
 ### "Uses a WSD port"
-Not broken, but the least reliable kind of connection. If this printer keeps dropping offline, give it a fixed IP address and switch
-it to a Standard TCP/IP port.
+Not broken, but the least reliable kind of connection. If this printer keeps dropping offline, reserve its IP address in the
+router and use **Fix This** to switch it to a Standard TCP/IP port (it asks for the address if it could not find it).
 
 ### "Windows is allowed to change the default printer by itself"
 Windows makes whichever printer was used last the default. This is why printouts "go to the wrong printer". **Fix This** turns it off.

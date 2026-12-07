@@ -27,11 +27,12 @@ Restart Spooler, Clear Stuck Jobs, printers falsely shown Offline, Use Printer O
 
 Read the [User Guide](USER-GUIDE.md). 
 
-## What's new in 1.5.2
+## What's new in 1.5.3
 
-- IP addresses for printers on WSD ports. Print Scout now reads the address of the WSD device Windows found (its "LocationInformation", e.g. http://192.168.1.50:80/...), matched to the printer, and shows it in the IP address column and Details. The printer then gets the network test, MAC address and host name like any network printer.
-- New fix for WSD printers: **Switch to a Standard TCP/IP port**. It makes a Standard TCP/IP port at the printer's address (raw printing on port 9100, status by SNMP) and points the printer at it; the driver, settings and name stay the same. The old WSD port is kept, so it can be switched back from History & Undo.
-- Fixed: switching a printer's port, "Use Printer Offline" and bidirectional support could fail with "access denied" even for an administrator. Print Scout now changes only the one setting it needs to (found by the new automatic Windows tests, which now flip each of these switches on a real printer).
+- WSD printers: the IP address is now found on PCs where 1.5.2 found nothing (Windows 11 keeps it where only Windows' own device functions can read it). Print Scout now looks in three places: Windows' device list, the registry, and, if those have nothing, by asking the network the same "any WSD printers here?" question Windows asks, matching the answer by the printer's ID or model name.
+- Details for a WSD printer now lists where Print Scout looked for the address and what it found.
+- **Switch to a Standard TCP/IP port** is now always offered for WSD printers. If the address is not known, it asks you to type it. Before switching, it checks that a printer answers at that address and warns you if nothing does.
+- For troubleshooting: `PrintScout.exe /wsdscan report.txt` writes everything Windows and the network say about WSD printers.
 
 Full history: [CHANGELOG.md](CHANGELOG.md)
 
