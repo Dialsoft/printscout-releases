@@ -317,6 +317,25 @@ would not let it open the port. Nothing is printed or changed by asking.
 
 ---
 
+## Printers on a WSD port
+
+WSD ("Web Services for Devices") is the way Windows adds network printers it finds by itself. It works, but printers on WSD ports
+tend to drop **Offline** at random, so Print Scout flags it as a heads-up.
+
+A WSD port has no address of its own, but the WSD device Windows found does. Print Scout reads it (from the device's
+*LocationInformation* in the registry) and shows it in the **IP address** column and in Details ("from the WSD device Windows found").
+
+When the address is known, the WSD finding offers **Fix This: Switch to a Standard TCP/IP port**. Print Scout makes a Standard
+TCP/IP port named `IP_<address>` (raw printing on port 9100, status by SNMP) and points the printer at it. The driver, the
+printer's settings and its name stay the same, and the old WSD port is kept so **History & Undo** can switch it back.
+
+Before you do it, **reserve the printer's address** in the router's or firewall's DHCP settings (UniFi, Meraki...) or set it fixed on
+the printer, because a TCP/IP port always goes to the same address. If the address ever changes anyway, Print Scout notices and
+offers to point the port at the new one. Afterwards Windows may find the printer over WSD again and add a second copy; delete
+the copy and switch WSD off in the printer's own settings.
+
+---
+
 ## Printers on a maker's own network port
 
 Most network printers use Windows' **Standard TCP/IP** port, which keeps the printer's address where Print Scout reads it directly.

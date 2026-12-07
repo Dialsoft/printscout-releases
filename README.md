@@ -27,10 +27,11 @@ Restart Spooler, Clear Stuck Jobs, printers falsely shown Offline, Use Printer O
 
 Read the [User Guide](USER-GUIDE.md). 
 
-## What's new in 1.5.1
+## What's new in 1.5.2
 
-- Fixed: Print Scout could close by itself, with no message, while using the port tools (and some other commands). The automatic re-check every 10 seconds replaced the list of printers and ports while a question or menu was open, and the command then used the old list. Now a check that finishes while you are in the middle of something waits until you are done.
-- If Print Scout ever does crash, it now says so instead of vanishing, and saves the details to PrintScout-crash.txt (next to the log file) so the cause can be found.
+- IP addresses for printers on WSD ports. Print Scout now reads the address of the WSD device Windows found (its "LocationInformation", e.g. http://192.168.1.50:80/...), matched to the printer, and shows it in the IP address column and Details. The printer then gets the network test, MAC address and host name like any network printer.
+- New fix for WSD printers: **Switch to a Standard TCP/IP port**. It makes a Standard TCP/IP port at the printer's address (raw printing on port 9100, status by SNMP) and points the printer at it; the driver, settings and name stay the same. The old WSD port is kept, so it can be switched back from History & Undo.
+- Fixed: switching a printer's port, "Use Printer Offline" and bidirectional support could fail with "access denied" even for an administrator. Print Scout now changes only the one setting it needs to (found by the new automatic Windows tests, which now flip each of these switches on a real printer).
 
 Full history: [CHANGELOG.md](CHANGELOG.md)
 

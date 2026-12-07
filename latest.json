@@ -1,8 +1,8 @@
 {
-  "version": "1.5.1",
-  "published": "2026-12-05",
-  "notes": "\u2022 Fixed: Print Scout could close by itself, with no message, while using the port tools (and some other commands). The automatic re-check every 10 seconds replaced the list of printers and ports while a question or menu was open, and the command then used the old list. Now a check that finishes while you are in the middle of something waits until you are done.\n\u2022 If Print Scout ever does crash, it now says so instead of vanishing, and saves the details to PrintScout-crash.txt (next to the log file) so the cause can be found.",
+  "version": "1.5.2",
+  "published": "2026-12-07",
+  "notes": "\u2022 IP addresses for printers on WSD ports. Print Scout now reads the address of the WSD device Windows found (its \"LocationInformation\", e.g. http://192.168.1.50:80/...), matched to the printer, and shows it in the IP address column and Details. The printer then gets the network test, MAC address and host name like any network printer.\n\u2022 New fix for WSD printers: Switch to a Standard TCP/IP port. It makes a Standard TCP/IP port at the printer's address (raw printing on port 9100, status by SNMP) and points the printer at it; the driver, settings and name stay the same. The old WSD port is kept, so it can be switched back from History & Undo.\n\u2022 Fixed: switching a printer's port, \"Use Printer Offline\" and bidirectional support could fail with \"access denied\" even for an administrator. Print Scout now changes only the one setting it needs to (found by the new automatic Windows tests, which now flip each of these switches on a real printer).",
   "exe": "https://raw.githubusercontent.com/Dialsoft/printscout-releases/main/PrintScout.exe",
-  "sha256": "d983babf8c18b468f307c4eb16cb90a09de20d1f81a2933b7584786812e15b5a",
-  "size": 648192
+  "sha256": "923d82d671b8d59a29e2cb151ff0dd7a9cc2d05ee840c802c4eca2fd9a80c0c9",
+  "size": 658432
 }
