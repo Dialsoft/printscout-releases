@@ -1,8 +1,8 @@
 {
-  "version": "1.5.3",
-  "published": "2026-12-07",
-  "notes": "\u2022 WSD printers: the IP address is now found on PCs where 1.5.2 found nothing (Windows 11 keeps it where only Windows' own device functions can read it). Print Scout now looks in three places: Windows' device list, the registry, and, if those have nothing, by asking the network the same \"any WSD printers here?\" question Windows asks, matching the answer by the printer's ID or model name.\n\u2022 Details for a WSD printer now lists where Print Scout looked for the address and what it found.\n\u2022 Switch to a Standard TCP/IP port is now always offered for WSD printers. If the address is not known, it asks you to type it. Before switching, it checks that a printer answers at that address and warns you if nothing does.\n\u2022 For troubleshooting: PrintScout.exe /wsdscan report.txt writes everything Windows and the network say about WSD printers.",
+  "version": "1.5.4",
+  "published": "2026-12-08",
+  "notes": "\u2022 New Default Printer button on the Home tab: lists every printer with the current default checked and starred; click another to make it the default. Print Scout checks that Windows really took it.\n\u2022 If \"Let Windows manage my default printer\" is on (Windows would change the default back to whatever was used last), Print Scout offers to switch it off. It can also be switched from the same list.\n\u2022 Right-click a printer: Make This the Default Printer.\n\u2022 The default printer now stands out: bold, with a star and \"(default printer)\" in the list, and its name in the status bar.",
   "exe": "https://raw.githubusercontent.com/Dialsoft/printscout-releases/main/PrintScout.exe",
-  "sha256": "24288babc599b0666068d3537a5790cb142b69917b46cdd2a6eeb1df605ee0eb",
-  "size": 675840
+  "sha256": "610d211eb8ec4908cf93b3dd70d0b511c70d0fb5eef0089130678ba52f06f5ca",
+  "size": 681984
 }

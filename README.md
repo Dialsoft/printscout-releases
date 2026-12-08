@@ -27,12 +27,12 @@ Restart Spooler, Clear Stuck Jobs, printers falsely shown Offline, Use Printer O
 
 Read the [User Guide](USER-GUIDE.md). 
 
-## What's new in 1.5.3
+## What's new in 1.5.4
 
-- WSD printers: the IP address is now found on PCs where 1.5.2 found nothing (Windows 11 keeps it where only Windows' own device functions can read it). Print Scout now looks in three places: Windows' device list, the registry, and, if those have nothing, by asking the network the same "any WSD printers here?" question Windows asks, matching the answer by the printer's ID or model name.
-- Details for a WSD printer now lists where Print Scout looked for the address and what it found.
-- **Switch to a Standard TCP/IP port** is now always offered for WSD printers. If the address is not known, it asks you to type it. Before switching, it checks that a printer answers at that address and warns you if nothing does.
-- For troubleshooting: `PrintScout.exe /wsdscan report.txt` writes everything Windows and the network say about WSD printers.
+- New **Default Printer** button on the Home tab: lists every printer with the current default checked and starred; click another to make it the default. Print Scout checks that Windows really took it.
+- If "Let Windows manage my default printer" is on (Windows would change the default back to whatever was used last), Print Scout offers to switch it off. It can also be switched from the same list.
+- Right-click a printer: **Make This the Default Printer**.
+- The default printer now stands out: bold, with a star and "(default printer)" in the list, and its name in the status bar.
 
 Full history: [CHANGELOG.md](CHANGELOG.md)
 

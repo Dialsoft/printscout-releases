@@ -106,6 +106,14 @@ printers have been tested.
 - **Empty All Queues**: for a job that will not print and will not delete. Removes every waiting job on every printer and then proves it,
   job by job. See "Emptying print queues (with proof)" below. People need to print those documents again.
 - **Test Pages**: opens the Test Pages window. See "Test pages and color problems" below.
+- **Default Printer**: lists every printer on this PC with the current default checked and starred. Click another printer to make it
+  the default (it takes effect at once). If "Let Windows manage my default printer" is on, Windows would soon change the default back
+  to whatever was used last, so Print Scout offers to switch that off too; it is also at the bottom of the same list. The default printer
+  belongs to the signed-in Windows user, so set it while signed in as the person who uses the PC. You can also right-click a printer and
+  choose **Make This the Default Printer**. Every change can be put back from History & Undo.
+
+In the printer list the default printer is in **bold** with a star (★) and "(default printer)" after its name, and the status bar at the
+bottom always says which printer is the default (or NONE).
 
 ### Windows
 - **Devices & Printers**: opens the classic Control Panel window with a picture for each printer. Right-click a printer there for See
