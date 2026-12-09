@@ -1,5 +1,10 @@
 # Print Scout release notes
 
+## 1.5.5 (2026-12-09)
+- Fixed: the Print Scout window could turn completely blank (plain gray, with no buttons or lists) while still working, especially after resizing it, restoring it from the taskbar, or over remote control. The main window was allowed to paint its gray background over everything inside it.
+- Resizing the window is now smooth: everything moves in one step instead of being erased and redrawn piece by piece.
+- Extra safety: the whole window is redrawn after a resize, after restoring it from the taskbar, when the screens change, and when someone reconnects by Remote Desktop or ScreenConnect or unlocks the PC.
+
 ## 1.5.4 (2026-12-08)
 - New **Default Printer** button on the Home tab: lists every printer with the current default checked and starred; click another to make it the default. Print Scout checks that Windows really took it.
 - If "Let Windows manage my default printer" is on (Windows would change the default back to whatever was used last), Print Scout offers to switch it off. It can also be switched from the same list.

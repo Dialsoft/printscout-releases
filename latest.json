@@ -1,8 +1,8 @@
 {
-  "version": "1.5.4",
-  "published": "2026-12-08",
-  "notes": "\u2022 New Default Printer button on the Home tab: lists every printer with the current default checked and starred; click another to make it the default. Print Scout checks that Windows really took it.\n\u2022 If \"Let Windows manage my default printer\" is on (Windows would change the default back to whatever was used last), Print Scout offers to switch it off. It can also be switched from the same list.\n\u2022 Right-click a printer: Make This the Default Printer.\n\u2022 The default printer now stands out: bold, with a star and \"(default printer)\" in the list, and its name in the status bar.",
+  "version": "1.5.5",
+  "published": "2026-12-09",
+  "notes": "\u2022 Fixed: the Print Scout window could turn completely blank (plain gray, with no buttons or lists) while still working, especially after resizing it, restoring it from the taskbar, or over remote control. The main window was allowed to paint its gray background over everything inside it.\n\u2022 Resizing the window is now smooth: everything moves in one step instead of being erased and redrawn piece by piece.\n\u2022 Extra safety: the whole window is redrawn after a resize, after restoring it from the taskbar, when the screens change, and when someone reconnects by Remote Desktop or ScreenConnect or unlocks the PC.",
   "exe": "https://raw.githubusercontent.com/Dialsoft/printscout-releases/main/PrintScout.exe",
-  "sha256": "610d211eb8ec4908cf93b3dd70d0b511c70d0fb5eef0089130678ba52f06f5ca",
-  "size": 681984
+  "sha256": "5036478faffb144c651a15eaaba76e517a65c34a2b030337ac19fa7d95b401d0",
+  "size": 685056
 }
