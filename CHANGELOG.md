@@ -1,5 +1,10 @@
 # Print Scout release notes
 
+## 1.5.6 (2026-12-25)
+- New: an installer. PrintScout-Setup.exe installs Print Scout in C:\Program Files\Dialsoft\Print Scout for everyone who uses the computer, with the animated Dialsoft logo, a Start menu group, an optional desktop shortcut, and an entry in Settings > Apps for uninstalling. It is DialKit, the installer all Dialsoft products share. The portable PrintScout.exe is still there for those who prefer it.
+- The installer finds an installed copy by itself and updates it where it is, keeping your settings. Uninstalling keeps your settings unless you tick the box to delete them.
+- Auto-update works for an installed copy too: it downloads the new Setup, Windows asks for permission once, Print Scout closes, and Setup updates it and opens it again.
+
 ## 1.5.5 (2026-12-09)
 - Fixed: the Print Scout window could turn completely blank (plain gray, with no buttons or lists) while still working, especially after resizing it, restoring it from the taskbar, or over remote control. The main window was allowed to paint its gray background over everything inside it.
 - Resizing the window is now smooth: everything moves in one step instead of being erased and redrawn piece by piece.
